@@ -1,0 +1,4 @@
+<!doctype html><title>typing</title><body style="background:#fff;font:20px sans-serif"><textarea id=t autofocus style="width:700px;height:300px;font-size:22px"></textarea>
+<form onsubmit="send('submit',f.value);return false"><input id=f style="width:700px;font-size:22px"></form><script>
+let n=0;const send=(k,v)=>fetch('/ev?n='+(n++)+'&k='+k+'&v='+encodeURIComponent(v));let w;t.oninput=()=>{clearTimeout(w);w=setTimeout(()=>send('text',t.value),20)};f.oninput=()=>send('field',f.value)
+onkeydown=e=>send('key',[e.key,e.code,e.ctrlKey,e.shiftKey,e.altKey].join(' '));send('ready','1')</script>

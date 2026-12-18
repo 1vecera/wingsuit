@@ -1,0 +1,334 @@
+# Keyboard shortcuts of the major programs, which `shortcuts.py` reads.
+#
+# A program is found by the class of its window (lower case, as Hyprland reports it). Its own shortcuts come first;
+# the `[common]` ones follow for what the program does not name itself, except those it lists in `without`. Terminals
+# take no common shortcut, because ctrl+c there interrupts the program that runs.
+#
+# Each shortcut has `say`, the short spoken name the decision model picks by, `keys` in the step language (`ctrl+m`,
+# `ctrl+shift+t`, `F5`, `Page_Down`), an optional `note` that says what it does when the name alone does not, and an
+# optional `command`, a program and its arguments that do the same more reliably than a key, run when the program is
+# installed; the keys then stay for the planner and as the fallback. `checked = false` marks a shortcut that could
+# not be checked against the program's own documentation or code: it stays here, but nothing presses it.
+#
+# Checked on 18 December 2026 against: LibreOffice's help pages and the accelerator tables in its own registry
+# (/usr/lib/libreoffice/share/registry/main.xcd), Firefox's support page "Keyboard shortcuts", Google's "Chrome
+# keyboard shortcuts" and Blink's editing_behavior.cc, the default key bindings Obsidian's app code declares
+# (app.js in obsidian.asar) and its help pages, Nautilus's source (nautilus-window.c, nautilus-window-slot.c,
+# nautilus-files-view.c and shortcuts-dialog.blp), `ghostty +list-keybinds --default`, foot.ini(5), Alacritty's
+# alacritty/src/config/bindings.rs, and `herdr-app commands` with ~/.config/herdr-app/keys.json. Where a program has
+# no default key for what a user may ask, such as full screen in Impress, Alacritty and foot, it has no entry.
+
+[common]
+shortcuts = [
+  { say = "copy", keys = "ctrl+c" },
+  { say = "cut", keys = "ctrl+x" },
+  { say = "paste", keys = "ctrl+v" },
+  { say = "undo", keys = "ctrl+z", note = "Undo the last edit in the program." },
+  { say = "redo", keys = "ctrl+shift+z", note = "Redo the edit that was undone." },
+  { say = "select all", keys = "ctrl+a" },
+  { say = "find", keys = "ctrl+f", note = "Search in the page, note or folder in front." },
+  { say = "save", keys = "ctrl+s" },
+  { say = "new tab", keys = "ctrl+t" },
+  { say = "close tab", keys = "ctrl+w", note = "Close the current tab." },
+  { say = "zoom in", keys = "ctrl+plus" },
+  { say = "zoom out", keys = "ctrl+minus" },
+  { say = "reset zoom", keys = "ctrl+0" },
+]
+
+[[program]]
+id = "impress"
+name = "LibreOffice Impress"
+classes = ["libreoffice-impress"]
+without = ["new tab", "close tab", "zoom in", "zoom out", "reset zoom"]
+shortcuts = [
+  { say = "new slide", keys = "ctrl+m", note = "Insert a new slide after the current one." },
+  { say = "start presentation", keys = "F5", note = "Run the slide show from the first slide." },
+  { say = "presentation from this slide", keys = "shift+F5", note = "Run the slide show from the current slide." },
+  { say = "exit presentation", keys = "Escape", note = "End the running slide show." },
+  { say = "next slide", keys = "Page_Down" },
+  { say = "previous slide", keys = "Page_Up" },
+  { say = "move slide up", keys = "alt+shift+Page_Up", note = "Move the selected slide one place earlier." },
+  { say = "move slide down", keys = "alt+shift+Page_Down", note = "Move the selected slide one place later." },
+  { say = "text box", keys = "F2", note = "Draw a text box." },
+  { say = "bold", keys = "ctrl+b" },
+  { say = "italic", keys = "ctrl+i" },
+  { say = "underline", keys = "ctrl+u" },
+  { say = "find and replace", keys = "ctrl+h" },
+  { say = "spelling", keys = "F7" },
+  { say = "hyperlink", keys = "ctrl+k", note = "Insert or edit a link." },
+  { say = "new presentation", keys = "ctrl+n", note = "A new empty presentation in a new window." },
+  { say = "open", keys = "ctrl+o" },
+  { say = "save as", keys = "ctrl+shift+s" },
+  { say = "print", keys = "ctrl+p" },
+]
+
+[[program]]
+id = "calc"
+name = "LibreOffice Calc"
+classes = ["libreoffice-calc"]
+without = ["new tab", "close tab", "zoom in", "zoom out", "reset zoom"]
+shortcuts = [
+  { say = "new spreadsheet", keys = "ctrl+n", note = "A new empty spreadsheet document in a new window, not a sheet in this one." },
+  { say = "next sheet", keys = "ctrl+Page_Down", note = "Go to the next sheet of this document." },
+  { say = "previous sheet", keys = "ctrl+Page_Up", note = "Go to the previous sheet of this document." },
+  { say = "edit cell", keys = "F2" },
+  { say = "go to cell", keys = "ctrl+shift+t", note = "Move to the Name Box, where a cell address is typed." },
+  { say = "fill down", keys = "ctrl+d" },
+  { say = "select column", keys = "ctrl+space" },
+  { say = "select row", keys = "shift+space" },
+  { say = "format cells", keys = "ctrl+1" },
+  { say = "find and replace", keys = "ctrl+h" },
+  { say = "first cell", keys = "ctrl+Home", note = "Go to cell A1." },
+  { say = "last cell", keys = "ctrl+End", note = "Go to the last cell that holds data." },
+  { say = "insert function", keys = "ctrl+F2", note = "Open the Function Wizard." },
+  { say = "recalculate", keys = "F9" },
+  { say = "paste special", keys = "ctrl+shift+v" },
+  { say = "full screen", keys = "ctrl+shift+j" },
+  { say = "bold", keys = "ctrl+b" },
+  { say = "italic", keys = "ctrl+i" },
+  { say = "underline", keys = "ctrl+u" },
+  { say = "autosum", keys = "alt+equal", checked = false },
+  { say = "open", keys = "ctrl+o" },
+  { say = "save as", keys = "ctrl+shift+s" },
+  { say = "print", keys = "ctrl+p" },
+]
+
+[[program]]
+id = "writer"
+name = "LibreOffice Writer"
+classes = ["libreoffice-writer"]
+without = ["new tab", "close tab", "zoom in", "zoom out", "reset zoom"]
+shortcuts = [
+  { say = "bold", keys = "ctrl+b" },
+  { say = "italic", keys = "ctrl+i" },
+  { say = "underline", keys = "ctrl+u" },
+  { say = "find and replace", keys = "ctrl+h" },
+  { say = "heading 1", keys = "ctrl+1" },
+  { say = "heading 2", keys = "ctrl+2" },
+  { say = "heading 3", keys = "ctrl+3" },
+  { say = "body text", keys = "ctrl+0", note = "Set the paragraph style to body text." },
+  { say = "center", keys = "ctrl+e", note = "Center the paragraph." },
+  { say = "align left", keys = "ctrl+l" },
+  { say = "align right", keys = "ctrl+r" },
+  { say = "justify", keys = "ctrl+j" },
+  { say = "page break", keys = "ctrl+Return" },
+  { say = "hyperlink", keys = "ctrl+k", note = "Insert or edit a link." },
+  { say = "numbered list", keys = "F12" },
+  { say = "bullet list", keys = "shift+F12" },
+  { say = "spelling", keys = "F7" },
+  { say = "full screen", keys = "ctrl+shift+j" },
+  { say = "word count", keys = "ctrl+shift+g", checked = false },
+  { say = "new document", keys = "ctrl+n", note = "A new empty document in a new window." },
+  { say = "open", keys = "ctrl+o" },
+  { say = "save as", keys = "ctrl+shift+s" },
+  { say = "print", keys = "ctrl+p" },
+]
+
+[[program]]
+id = "firefox"
+name = "Firefox"
+classes = ["firefox", "org.mozilla.firefox", "firefox-esr"]
+shortcuts = [
+  { say = "reopen closed tab", keys = "ctrl+shift+t" },
+  { say = "next tab", keys = "ctrl+Page_Down" },
+  { say = "previous tab", keys = "ctrl+Page_Up" },
+  { say = "new window", keys = "ctrl+n" },
+  { say = "private window", keys = "ctrl+shift+p" },
+  { say = "close window", keys = "ctrl+shift+w" },
+  { say = "address bar", keys = "ctrl+l", note = "Focus the address bar." },
+  { say = "reload", keys = "F5" },
+  { say = "hard reload", keys = "ctrl+shift+r", note = "Reload without the cache." },
+  { say = "go back", keys = "alt+Left", note = "Back one page." },
+  { say = "go forward", keys = "alt+Right", note = "Forward one page." },
+  { say = "home page", keys = "alt+Home" },
+  { say = "stop loading", keys = "Escape" },
+  { say = "bookmark this page", keys = "ctrl+d" },
+  { say = "bookmarks", keys = "ctrl+b", note = "Show or hide the bookmarks sidebar." },
+  { say = "history", keys = "ctrl+h", note = "Show or hide the history sidebar." },
+  { say = "downloads", keys = "ctrl+shift+y" },
+  { say = "developer tools", keys = "F12" },
+  { say = "page source", keys = "ctrl+u" },
+  { say = "full screen", keys = "F11", note = "Toggle full screen for the window." },
+  { say = "print", keys = "ctrl+p" },
+]
+
+[[program]]
+id = "chromium"
+name = "Chromium"
+classes = ["chromium", "chromium-browser", "google-chrome"]
+shortcuts = [
+  { say = "reopen closed tab", keys = "ctrl+shift+t" },
+  { say = "next tab", keys = "ctrl+Page_Down" },
+  { say = "previous tab", keys = "ctrl+Page_Up" },
+  { say = "new window", keys = "ctrl+n" },
+  { say = "incognito window", keys = "ctrl+shift+n" },
+  { say = "close window", keys = "ctrl+shift+w" },
+  { say = "address bar", keys = "ctrl+l", note = "Focus the address bar." },
+  { say = "reload", keys = "F5" },
+  { say = "hard reload", keys = "ctrl+shift+r", note = "Reload without the cache." },
+  { say = "go back", keys = "alt+Left", note = "Back one page." },
+  { say = "go forward", keys = "alt+Right", note = "Forward one page." },
+  { say = "stop loading", keys = "Escape" },
+  { say = "bookmark this page", keys = "ctrl+d" },
+  { say = "bookmarks bar", keys = "ctrl+shift+b", note = "Show or hide the bookmarks bar." },
+  { say = "history", keys = "ctrl+h" },
+  { say = "downloads", keys = "ctrl+j" },
+  { say = "developer tools", keys = "F12" },
+  { say = "page source", keys = "ctrl+u" },
+  { say = "task manager", keys = "shift+Escape" },
+  { say = "full screen", keys = "F11", note = "Toggle full screen for the window." },
+  { say = "print", keys = "ctrl+p" },
+]
+
+[[program]]
+id = "obsidian"
+name = "Obsidian"
+classes = ["obsidian"]
+without = ["zoom in", "zoom out", "reset zoom"]
+shortcuts = [
+  { say = "new note", keys = "ctrl+n" },
+  { say = "reopen closed tab", keys = "ctrl+shift+t" },
+  { say = "next tab", keys = "ctrl+Page_Down" },
+  { say = "previous tab", keys = "ctrl+Page_Up" },
+  { say = "close window", keys = "ctrl+shift+w" },
+  { say = "quick switcher", keys = "ctrl+o", note = "Open a note by its name." },
+  { say = "command palette", keys = "ctrl+p" },
+  { say = "search all notes", keys = "ctrl+shift+f" },
+  { say = "toggle reading view", keys = "ctrl+e", note = "Switch the note between editing and reading." },
+  { say = "bold", keys = "ctrl+b" },
+  { say = "italic", keys = "ctrl+i" },
+  { say = "insert link", keys = "ctrl+k" },
+  { say = "toggle checklist", keys = "ctrl+l", note = "Turn the line into a checklist item or back." },
+  { say = "settings", keys = "ctrl+comma" },
+]
+
+[[program]]
+id = "nautilus"
+name = "Files"
+classes = ["org.gnome.nautilus"]
+without = ["save"]
+shortcuts = [
+  { say = "new window", keys = "ctrl+n" },
+  { say = "reopen closed tab", keys = "ctrl+shift+t" },
+  { say = "next tab", keys = "ctrl+Page_Down" },
+  { say = "previous tab", keys = "ctrl+Page_Up" },
+  { say = "go back", keys = "alt+Left" },
+  { say = "go forward", keys = "alt+Right" },
+  { say = "go up", keys = "alt+Up", note = "Go to the parent folder." },
+  { say = "home folder", keys = "alt+Home" },
+  { say = "location bar", keys = "ctrl+l", note = "Type a path." },
+  { say = "show hidden files", keys = "ctrl+h", note = "Show or hide hidden files." },
+  { say = "new folder", keys = "ctrl+shift+n" },
+  { say = "rename", keys = "F2" },
+  { say = "move to trash", keys = "Delete" },
+  { say = "properties", keys = "ctrl+i" },
+  { say = "search everywhere", keys = "ctrl+shift+f" },
+  { say = "list view", keys = "ctrl+1" },
+  { say = "grid view", keys = "ctrl+2" },
+  { say = "refresh", keys = "F5" },
+  { say = "sidebar", keys = "F9", note = "Show or hide the sidebar." },
+]
+
+[[program]]
+id = "ghostty"
+name = "Ghostty"
+classes = ["com.mitchellh.ghostty", "ghostty"]
+common = false
+shortcuts = [
+  { say = "copy", keys = "ctrl+shift+c" },
+  { say = "paste", keys = "ctrl+shift+v" },
+  { say = "select all", keys = "ctrl+shift+a" },
+  { say = "find", keys = "ctrl+shift+f", note = "Search the terminal's output." },
+  { say = "new tab", keys = "ctrl+shift+t" },
+  { say = "close tab", keys = "ctrl+shift+w", note = "Close the current tab." },
+  { say = "new window", keys = "ctrl+shift+n" },
+  { say = "next tab", keys = "ctrl+Page_Down" },
+  { say = "previous tab", keys = "ctrl+Page_Up" },
+  { say = "split right", keys = "ctrl+shift+o" },
+  { say = "split down", keys = "ctrl+shift+e" },
+  { say = "zoom in", keys = "ctrl+plus", note = "Make the text larger." },
+  { say = "zoom out", keys = "ctrl+minus", note = "Make the text smaller." },
+  { say = "reset zoom", keys = "ctrl+0" },
+  { say = "full screen", keys = "ctrl+Return", note = "Toggle full screen for the window." },
+  { say = "scroll to top", keys = "shift+Home" },
+  { say = "scroll to bottom", keys = "shift+End" },
+  { say = "page up", keys = "shift+Page_Up", note = "Scroll the output up one page." },
+  { say = "page down", keys = "shift+Page_Down", note = "Scroll the output down one page." },
+  { say = "command palette", keys = "ctrl+shift+p" },
+]
+
+[[program]]
+id = "alacritty"
+name = "Alacritty"
+classes = ["alacritty", "org.alacritty"]
+common = false
+shortcuts = [
+  { say = "copy", keys = "ctrl+shift+c" },
+  { say = "paste", keys = "ctrl+shift+v" },
+  { say = "find", keys = "ctrl+shift+f", note = "Search the terminal's output forward." },
+  { say = "find backward", keys = "ctrl+shift+b", note = "Search the terminal's output backward." },
+  { say = "zoom in", keys = "ctrl+plus", note = "Make the text larger." },
+  { say = "zoom out", keys = "ctrl+minus", note = "Make the text smaller." },
+  { say = "reset zoom", keys = "ctrl+0" },
+  { say = "scroll to top", keys = "shift+Home" },
+  { say = "scroll to bottom", keys = "shift+End" },
+  { say = "page up", keys = "shift+Page_Up", note = "Scroll the output up one page." },
+  { say = "page down", keys = "shift+Page_Down", note = "Scroll the output down one page." },
+  { say = "vi mode", keys = "ctrl+shift+space", note = "Move through the output with vi keys." },
+]
+
+[[program]]
+id = "foot"
+name = "Foot"
+classes = ["foot", "footclient"]
+common = false
+shortcuts = [
+  { say = "copy", keys = "ctrl+shift+c" },
+  { say = "paste", keys = "ctrl+shift+v" },
+  { say = "new window", keys = "ctrl+shift+n" },
+  { say = "find", keys = "ctrl+shift+r", note = "Search the terminal's output." },
+  { say = "zoom in", keys = "ctrl+plus", note = "Make the text larger." },
+  { say = "zoom out", keys = "ctrl+minus", note = "Make the text smaller." },
+  { say = "reset zoom", keys = "ctrl+0" },
+  { say = "page up", keys = "shift+Page_Up", note = "Scroll the output up one page." },
+  { say = "page down", keys = "shift+Page_Down", note = "Scroll the output down one page." },
+]
+
+# Herdr acts on its window through `herdr-app do`, which does not depend on the keys Herdr is configured with. None
+# of these passes `--focus false`: that is for a tab or space started for later, and each one here is asked for to
+# be seen. The keys are those of ~/.config/herdr-app/keys.json that the planner may press in place of a command.
+[[program]]
+id = "herdr"
+name = "Herdr"
+classes = ["herdr-app"]
+common = false
+shortcuts = [
+  { say = "new tab", keys = "ctrl+shift+t", command = ["herdr-app", "do", "tab.new"] },
+  { say = "close tab", keys = "ctrl+shift+w", command = ["herdr-app", "do", "tab.close"], note = "Close the current tab and the terminals in it." },
+  { say = "next tab", keys = "ctrl+Page_Down", command = ["herdr-app", "do", "tab.next"] },
+  { say = "previous tab", keys = "ctrl+Page_Up", command = ["herdr-app", "do", "tab.prev"] },
+  { say = "split right", keys = "ctrl+shift+o", command = ["herdr-app", "do", "pane.split", "--direction", "right"], note = "Split the pane into a left and a right one." },
+  { say = "split down", keys = "ctrl+shift+e", command = ["herdr-app", "do", "pane.split", "--direction", "down"], note = "Split the pane into an upper and a lower one." },
+  { say = "focus left", keys = "alt+h", command = ["herdr-app", "do", "pane.go", "--direction", "left"], note = "Move to the pane on the left." },
+  { say = "focus right", keys = "alt+l", command = ["herdr-app", "do", "pane.go", "--direction", "right"], note = "Move to the pane on the right." },
+  { say = "focus up", keys = "alt+k", command = ["herdr-app", "do", "pane.go", "--direction", "up"], note = "Move to the pane above." },
+  { say = "focus down", keys = "alt+j", command = ["herdr-app", "do", "pane.go", "--direction", "down"], note = "Move to the pane below." },
+  { say = "zoom pane", keys = "ctrl+shift+z", command = ["herdr-app", "do", "pane.zoom"], note = "Fill the window with this pane, or bring the others back." },
+  { say = "copy", keys = "ctrl+shift+c" },
+  { say = "paste", keys = "ctrl+shift+v" },
+  { say = "find", command = ["herdr-app", "do", "terminal.search"], note = "Search this terminal's output." },
+]
+
+# Terminals that have no table here get none of the common shortcuts either: ctrl+c in them is an interrupt. Omarchy
+# gives the window of each program it starts in a terminal, such as btop or an agent, the class org.omarchy.<program>.
+[[program]]
+id = "other-terminals"
+name = "a terminal"
+prefixes = ["org.omarchy."]
+classes = [
+  "kitty", "wezterm", "org.wezfurlong.wezterm", "xterm", "uxterm", "konsole", "org.kde.konsole", "gnome-terminal",
+  "gnome-terminal-server", "org.gnome.terminal", "org.gnome.ptyxis", "terminator", "tilix", "st", "st-256color",
+  "urxvt", "xfce4-terminal", "lxterminal", "sakura", "tmux", "contour", "rio",
+]
+common = false
+shortcuts = []

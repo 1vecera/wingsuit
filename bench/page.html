@@ -1,0 +1,5 @@
+<!doctype html><title>target</title><style>body{margin:0;background:#14161c;font:20px sans-serif;color:#eee;overflow:hidden}button{position:absolute;width:90px;height:44px;font-size:18px}</style>
+<div id=n style="position:absolute;left:8px;top:8px">0</div><button id=b aria-label="Target">Hit</button>
+<script>let i=0;const P=[[120,120],[900,500],[300,600],[1000,150],[600,350],[150,450],[1050,620],[500,100],[800,300],[250,250]];
+function place(){b.style.left=P[i%10][0]+'px';b.style.top=P[i%10][1]+'px';n.textContent=i;requestAnimationFrame(()=>fetch('/ev?k=placed&i='+i+'&x='+(b.getBoundingClientRect().x+45+window.screenX*0)+'&y='+(b.getBoundingClientRect().y+22)+'&w='+innerWidth+'&h='+innerHeight))}
+b.onpointerdown=()=>{fetch('/ev?k=hit&i='+i)};b.onclick=()=>{i++;place()};onresize=place;place()</script>

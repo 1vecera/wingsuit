@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<office:document xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:number="urn:oasis:names:tc:opendocument:xmlns:datastyle:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" office:version="1.3" office:mimetype="application/vnd.oasis.opendocument.spreadsheet">
+ <office:automatic-styles>
+  <number:date-style style:name="iso"><number:year number:style="long"/><number:text>-</number:text><number:month number:style="long"/><number:text>-</number:text><number:day number:style="long"/></number:date-style>
+  <style:style style:name="date" style:family="table-cell" style:data-style-name="iso"/>
+  <style:style style:name="head" style:family="table-cell"><style:text-properties fo:font-weight="bold"/></style:style>
+  <style:style style:name="wide" style:family="table-column"><style:table-column-properties style:column-width="1.3in"/></style:style>
+  <style:style style:name="widest" style:family="table-column"><style:table-column-properties style:column-width="2.1in"/></style:style>
+ </office:automatic-styles>
+ <office:body>
+  <office:spreadsheet>
+   <table:table table:name="Invoices">
+    <table:table-column table:style-name="wide"/><table:table-column table:style-name="widest"/><table:table-column table:style-name="wide" table:number-columns-repeated="3"/>
+    <table:table-row>
+     <table:table-cell table:style-name="head" office:value-type="string"><text:p>Invoice</text:p></table:table-cell>
+     <table:table-cell table:style-name="head" office:value-type="string"><text:p>Supplier</text:p></table:table-cell>
+     <table:table-cell table:style-name="head" office:value-type="string"><text:p>IČO</text:p></table:table-cell>
+     <table:table-cell table:style-name="head" office:value-type="string"><text:p>Due date</text:p></table:table-cell>
+     <table:table-cell table:style-name="head" office:value-type="string"><text:p>Amount (CZK)</text:p></table:table-cell>
+    </table:table-row>
+    <table:table-row>
+     <table:table-cell office:value-type="string"><text:p>FV-2026-0398</text:p></table:table-cell>
+     <table:table-cell office:value-type="string"><text:p>Papírna Kolář a.s.</text:p></table:table-cell>
+     <table:table-cell office:value-type="float" office:value="45317281"><text:p>45317281</text:p></table:table-cell>
+     <table:table-cell table:style-name="date" office:value-type="date" office:date-value="2026-12-10"><text:p>2026-12-10</text:p></table:table-cell>
+     <table:table-cell office:value-type="float" office:value="7200"><text:p>7200</text:p></table:table-cell>
+    </table:table-row>
+    <table:table-row>
+     <table:table-cell office:value-type="string"><text:p>FV-2026-0401</text:p></table:table-cell>
+     <table:table-cell office:value-type="string"><text:p>Grafika Novotný</text:p></table:table-cell>
+     <table:table-cell office:value-type="float" office:value="73512094"><text:p>73512094</text:p></table:table-cell>
+     <table:table-cell table:style-name="date" office:value-type="date" office:date-value="2026-12-15"><text:p>2026-12-15</text:p></table:table-cell>
+     <table:table-cell office:value-type="float" office:value="12900"><text:p>12900</text:p></table:table-cell>
+    </table:table-row>
+    <table:table-row>
+     <table:table-cell office:value-type="string"><text:p>FV-2026-0405</text:p></table:table-cell>
+     <table:table-cell office:value-type="string"><text:p>Kancelář Plus s.r.o.</text:p></table:table-cell>
+     <table:table-cell office:value-type="float" office:value="26159783"><text:p>26159783</text:p></table:table-cell>
+     <table:table-cell table:style-name="date" office:value-type="date" office:date-value="2026-12-20"><text:p>2026-12-20</text:p></table:table-cell>
+     <table:table-cell office:value-type="float" office:value="3480"><text:p>3480</text:p></table:table-cell>
+    </table:table-row>
+   </table:table>
+  </office:spreadsheet>
+ </office:body>
+</office:document>

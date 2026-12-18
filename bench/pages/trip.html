@@ -1,0 +1,82 @@
+<!doctype html><meta charset=utf-8><title>RailGo</title>
+<style>
+body{font:16px system-ui,sans-serif;margin:0;background:#f3f5f8;color:#1c2430}
+.bar{background:#0b4f8a;color:#fff;padding:14px 32px;display:flex;align-items:center;gap:24px}.bar b{font-size:22px}
+.bar span{opacity:.8;font-size:14px}.steps{display:flex;gap:6px;margin-left:auto;font-size:13px}
+.steps i{font-style:normal;padding:4px 9px;border-radius:12px;background:#2b6aa3}.steps i.on{background:#fff;color:#0b4f8a}
+main{max-width:900px;margin:26px auto;background:#fff;border-radius:10px;padding:24px 34px;box-shadow:0 1px 4px #0002}
+h1{font-size:24px;margin:4px 0 18px}label{display:block;margin:14px 0 5px;font-weight:600}
+input[type=text],select{width:360px;padding:9px;font-size:16px;border:1px solid #9aa7b7;border-radius:6px}
+button{font-size:16px;padding:10px 22px;border-radius:6px;border:1px solid #0b4f8a;background:#0b4f8a;color:#fff;cursor:pointer}
+button.ghost{background:#fff;color:#0b4f8a}table{border-collapse:collapse;width:100%}
+td,th{padding:11px 10px;border-bottom:1px solid #e3e8ee;text-align:left}th{font-size:13px;color:#56657a}
+.cards{display:flex;gap:18px}.card{flex:1;border:1px solid #cdd6e1;border-radius:10px;padding:16px}
+.card h2{margin:0 0 6px;font-size:19px}.price{font-size:22px;font-weight:700;margin:10px 0}.muted{color:#56657a;font-size:14px}
+.opt{display:block;margin:10px 0;font-weight:400}.sum td:first-child{color:#56657a;width:200px}
+</style>
+<div class=bar><b>RailGo</b><span>Train tickets</span><div class=steps id=steps></div></div>
+<main id=main></main>
+<script>
+const Q = new URLSearchParams(location.search), step = Q.get("step") || "search";
+const NAMES = ["search", "results", "fare", "seats", "passenger", "extras", "review", "done"];
+document.getElementById("steps").innerHTML = NAMES.slice(0, 7).map(
+  (n, i) => `<i class="${n === step ? "on" : ""}">${i + 1} ${n[0].toUpperCase() + n.slice(1)}</i>`).join("");
+fetch("/ev?k=view&step=" + step);
+const TRAINS = [
+  ["R 871", "12:44", "15:16", "direct", 249], ["EC 173", "13:44", "16:16", "direct", 299],
+  ["Os 5021", "14:05", "17:31", "1 change in Havlíčkův Brod", 189], ["RJ 1023", "14:12", "16:49", "1 change in Kolín", 219],
+  ["EC 175", "14:44", "17:16", "direct", 299], ["R 875", "15:44", "18:16", "direct", 249],
+  ["RJ 1027", "16:12", "18:49", "1 change in Kolín", 219], ["EC 177", "16:44", "19:16", "direct", 299],
+];
+const FARES = {saver: ["Saver", 0, "No refunds, no changes"], flexi: ["Flexi", 90, "Free changes until departure"],
+  first: ["First class", 260, "Larger seats, free changes"]};
+function form(fields, button, next, extra = "") {
+  const keep = [...Q].filter(([k]) => k !== "step" && !fields.includes(k))
+    .map(([k, v]) => `<input type=hidden name="${k}" value="${v.replace(/"/g, "&quot;")}">`).join("");
+  return `<form action="/pages/trip" method=get autocomplete=off><input type=hidden name=step value=${next}>${keep}${extra}` +
+    (button ? `<div style="margin-top:22px"><button>${button}</button></div>` : "") + "</form>";
+}
+const main = document.getElementById("main"), train = TRAINS.find(t => t[0] === Q.get("train"));
+if (step === "search") {
+  main.innerHTML = "<h1>Find a train</h1>" + form(["from", "to", "date"], "Search", "results",
+    `<label>From</label><input type=text name=from><label>To</label><input type=text name=to>` +
+    `<label>Date (YYYY-MM-DD)</label><input type=text name=date>`);
+} else if (step === "results") {
+  const ok = Q.get("from").trim().toLowerCase() === "praha" && Q.get("to").trim().toLowerCase() === "brno";
+  main.innerHTML = `<h1>${Q.get("from")} → ${Q.get("to")}, ${Q.get("date")}</h1>` + (!ok ? "<p>No trains found.</p>" :
+    "<table><tr><th>Train</th><th>Departs</th><th>Arrives</th><th>Changes</th><th>From</th><th></th></tr>" +
+    TRAINS.map(t => `<tr><td>${t[0]}</td><td><b>${t[1]}</b></td><td>${t[2]}</td><td>${t[3]}</td><td>${t[4]} Kč</td><td>` +
+      form([], "", "fare", `<input type=hidden name=train value="${t[0]}"><button class=ghost>Select</button>`) +
+      "</td></tr>").join("") + "</table>");
+} else if (step === "fare") {
+  main.innerHTML = `<h1>Choose a fare for ${train[0]} at ${train[1]}</h1><div class=cards>` +
+    Object.entries(FARES).map(([key, [name, extra, note]]) => `<div class=card><h2>${name}</h2><div class=muted>${note}</div>` +
+      `<div class=price>${train[4] + extra} Kč</div>` +
+      form([], "", "seats", `<input type=hidden name=fare value=${key}><button>Choose ${name}</button>`) + "</div>").join("") + "</div>";
+} else if (step === "seats") {
+  main.innerHTML = "<h1>Seat</h1>" + form(["seat", "quiet"], "Continue", "passenger",
+    ["window", "aisle", "any"].map(s => `<label class=opt><input type=radio name=seat value=${s}${s === "any" ? " checked" : ""}> ` +
+      `${s === "any" ? "No preference" : s[0].toUpperCase() + s.slice(1)}</label>`).join("") +
+    `<label class=opt style="margin-top:20px"><input type=checkbox name=quiet value=yes> Quiet coach</label>`);
+} else if (step === "passenger") {
+  main.innerHTML = "<h1>Passenger</h1>" + form(["name", "email", "card"], "Continue", "extras",
+    `<label>Full name</label><input type=text name=name><label>E-mail</label><input type=text name=email>` +
+    `<label>Discount card</label><select name=card><option value=none>None<option value=isic>ISIC student card` +
+    `<option value=senior>Senior 65+<option value=inkarta>InKarta 25</select>`);
+} else if (step === "extras") {
+  main.innerHTML = "<h1>Extras</h1>" + form(["bike", "meal", "insurance"], "Continue", "review",
+    [["bike", "Bicycle, 60 Kč"], ["meal", "Meal voucher, 150 Kč"], ["insurance", "Travel insurance, 45 Kč"]]
+      .map(([k, label]) => `<label class=opt><input type=checkbox name=${k} value=yes> ${label}</label>`).join(""));
+} else if (step === "review") {
+  const rows = [["Train", `${train[0]}, ${Q.get("date")} ${train[1]} → ${train[2]}`], ["Fare", FARES[Q.get("fare")][0]],
+    ["Seat", `${Q.get("seat")}${Q.get("quiet") ? ", quiet coach" : ""}`], ["Passenger", `${Q.get("name")}, ${Q.get("email")}`],
+    ["Discount card", Q.get("card")], ["Extras", ["bike", "meal", "insurance"].filter(k => Q.get(k)).join(", ") || "none"]];
+  main.innerHTML = "<h1>Review and pay</h1><table class=sum>" + rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("") +
+    "</table>" + form(["pay"], "Book", "done", "<label style='margin-top:20px'>Payment</label>" +
+      `<label class=opt><input type=radio name=pay value=station> Pay at the station</label>` +
+      `<label class=opt><input type=radio name=pay value=card> Card (next page)</label>`);
+} else if (step === "done") {
+  fetch("/ev?k=booked&" + new URLSearchParams([...Q].filter(([k]) => k !== "step")));
+  main.innerHTML = `<h1>Booked</h1><p>Your ticket for ${train[0]} on ${Q.get("date")} is booked. Code <b>K7Q2</b>.</p>`;
+}
+</script>

@@ -1,0 +1,6 @@
+<!doctype html><title>Clicks</title>
+<style>html,body{margin:0;height:100%;background:#fff;font:16px sans-serif}</style>
+<body><p style="margin:20px">Each click is logged with where it landed, in CSS pixels.</p>
+<script>
+addEventListener("mousedown", e => fetch("/ev?" + new URLSearchParams({k: "click", x: e.clientX, y: e.clientY, sx: e.screenX, sy: e.screenY})));
+</script></body>

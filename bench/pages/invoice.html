@@ -1,0 +1,29 @@
+<!doctype html><meta charset=utf-8><title>Supplier portal</title>
+<style>
+body{font:15px system-ui,sans-serif;margin:0;background:#eef1f4;color:#222}
+.bar{background:#2c3e50;color:#fff;padding:12px 22px}.bar b{font-size:19px}
+main{margin:18px;background:#fff;border-radius:8px;padding:18px 24px;box-shadow:0 1px 3px #0002}
+h1{font-size:21px;margin:0 0 14px}table{border-collapse:collapse;width:100%}td,th{padding:7px 6px;border-bottom:1px solid #e5e8eb;text-align:left}
+.kv td:first-child{color:#667;width:140px}th{font-size:13px;color:#667}.total{font-size:20px;font-weight:700}
+</style>
+<div class=bar><b>Supplier portal</b></div>
+<main>
+<h1>Invoice FV-2026-0412</h1>
+<table class=kv>
+<tr><td>Supplier</td><td>Tiskárna Horák s.r.o.</td></tr>
+<tr><td>IČO</td><td>27082440</td></tr>
+<tr><td>Address</td><td>Lidická 18, 602 00 Brno</td></tr>
+<tr><td>Issued</td><td>2026-12-01</td></tr>
+<tr><td>Due date</td><td>2026-12-31</td></tr>
+<tr><td>Variable symbol</td><td>2026041205</td></tr>
+</table>
+<h1 style="margin-top:22px;font-size:17px">Items</h1>
+<table>
+<tr><th>Item</th><th>Qty</th><th>Price</th></tr>
+<tr><td>Flyers A5, 4/4</td><td>5 000</td><td>9 800,00 Kč</td></tr>
+<tr><td>Posters A2</td><td>200</td><td>5 450,00 Kč</td></tr>
+<tr><td>Delivery</td><td>1</td><td>3 200,00 Kč</td></tr>
+<tr><td colspan=2>Total to pay</td><td class=total>18 450,00 Kč</td></tr>
+</table>
+</main>
+<script>fetch("/ev?k=view&page=invoice")</script>

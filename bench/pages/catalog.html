@@ -1,0 +1,64 @@
+<!doctype html><meta charset=utf-8><title>Kabelka</title>
+<style>
+body{font:15px system-ui,sans-serif;margin:0;background:#fafafa;color:#222}
+.bar{position:sticky;top:0;background:#1f2d3d;color:#fff;padding:12px 28px;display:flex;align-items:center;gap:20px;z-index:2}
+.bar b{font-size:21px}.bar a{color:#fff;margin-left:auto;font-size:15px}
+main{max-width:1000px;margin:18px auto;padding:0 20px}h1{font-size:22px}
+.row{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid #e2e2e2;border-radius:8px;padding:10px 16px;margin:8px 0}
+.thumb{width:44px;height:34px;border-radius:6px}.name{flex:1}.name small{display:block;color:#666;margin-top:3px}
+.price{width:90px;text-align:right;font-weight:700}button{font-size:14px;padding:7px 14px;border-radius:6px;border:1px solid #1f6feb;background:#fff;color:#1f6feb}
+button.main{background:#1f6feb;color:#fff;font-size:16px;padding:10px 22px}select{font-size:15px;padding:6px}
+</style>
+<div class=bar><b>Kabelka</b><span>Cables and chargers</span><a href="/pages/catalog?view=cart">Cart (<span id=count>0</span>)</a></div>
+<main id=main></main>
+<script>
+const view = new URLSearchParams(location.search).get("view") || "list";
+fetch("/ev?k=view&view=" + view);
+const cart = JSON.parse(sessionStorage.cart || "{}");
+document.getElementById("count").textContent = Object.values(cart).reduce((a, b) => a + b, 0);
+const KINDS = [["USB-A to USB-C", "#7a8ca5"], ["USB-C to USB-C", "#3d6fb6"], ["USB-C to Lightning", "#b65d3d"],
+  ["HDMI", "#4f9a5b"], ["DisplayPort", "#8a5bb0"], ["USB-A to Micro-USB", "#a59a4f"], ["Ethernet Cat 6", "#3d9ab6"]];
+const BRANDS = ["Aukra", "Belka", "Conex", "Drátek", "Elvo", "Fenix", "Gama", "Hrot"];
+// Rows are made from a fixed seed, then the cables the task is about are put in fixed places.
+let seed = 7; const rand = n => (seed = (seed * 16807) % 2147483647) % n;
+const ITEMS = [];
+for (let i = 0; i < 48; i++) {
+  let kind = rand(KINDS.length); if (kind === 1) kind = 0;
+  const length = [0.5, 1, 1.5, 2, 3][rand(5)], braided = rand(2) === 1;
+  ITEMS.push({kind, length, braided, price: 89 + 10 * rand(30), brand: BRANDS[rand(BRANDS.length)]});
+}
+const PLACED = {5: [1, 2, true, 279], 11: [0, 2, true, 149], 18: [1, 2, true, 249], 26: [1, 2, false, 129],
+  29: [1, 1, true, 159], 32: [1, 2, true, 319], 39: [1, 3, true, 189], 43: [1, 2, true, 199]};
+for (const [i, [kind, length, braided, price]] of Object.entries(PLACED)) Object.assign(ITEMS[i], {kind, length, braided, price});
+ITEMS.forEach((item, i) => item.id = "K" + (1201 + i * 7));
+const describe = item => `${KINDS[item.kind][0]} cable, ${item.length} m, ${item.braided ? "braided" : "PVC"}`;
+const main = document.getElementById("main");
+if (view === "list") {
+  main.innerHTML = "<h1>All cables</h1>" + ITEMS.map(item => `<div class=row><div class=thumb style="background:${KINDS[item.kind][1]}"></div>` +
+    `<div class=name><b>${item.brand}</b> ${describe(item)}<small>Item ${item.id}</small></div><div class=price>${item.price} Kč</div>` +
+    `<button onclick="add('${item.id}',this)">Add to cart</button></div>`).join("");
+} else if (view === "cart") {
+  const ids = Object.keys(cart);
+  main.innerHTML = "<h1>Cart</h1>" + (ids.length ? ids.map(id => {
+    const item = ITEMS.find(x => x.id === id);
+    return `<div class=row><div class=name><b>${item.brand}</b> ${describe(item)}<small>Item ${id}</small></div>` +
+      `<label>Quantity <select onchange="cart['${id}']=+this.value;sessionStorage.cart=JSON.stringify(cart)">` +
+      [1, 2, 3, 4, 5].map(n => `<option${n === cart[id] ? " selected" : ""}>${n}</option>`).join("") + "</select></label>" +
+      `<div class=price>${item.price} Kč</div><button onclick="drop('${id}')">Remove</button></div>`;
+  }).join("") + `<p><a href="/pages/catalog">Continue shopping</a></p><button class=main onclick="order()">Place order</button>`
+    : `<p>The cart is empty. <a href="/pages/catalog">Back to the cables</a></p>`);
+} else {
+  main.innerHTML = "<h1>Thank you</h1><p>Your order is placed.</p>";
+}
+function add(id, button) {
+  cart[id] = (cart[id] || 0) + 1; sessionStorage.cart = JSON.stringify(cart);
+  document.getElementById("count").textContent = Object.values(cart).reduce((a, b) => a + b, 0);
+  button.textContent = "Added"; fetch("/ev?k=add&id=" + id);
+}
+function drop(id) { delete cart[id]; sessionStorage.cart = JSON.stringify(cart); location.reload(); }
+function order() {
+  fetch("/ev?k=ordered&items=" + encodeURIComponent(JSON.stringify(cart))).then(() => {
+    sessionStorage.cart = "{}"; location.href = "/pages/catalog?view=thanks";
+  });
+}
+</script>

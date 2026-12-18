@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>hyprland tiling - Search</title>
+<style>
+body{font:16px/1.5 sans-serif;margin:24px 48px;max-width:900px}
+.r{margin:0 0 22px} .r a{font-size:20px;color:#1a0dab} .u{color:#006621;font-size:14px}
+article p{margin:0 0 18px}
+</style>
+<script>
+document.addEventListener("selectionchange", () => {
+  const text = String(document.getSelection()).trim().replace(/\s+/g, " ");
+  document.title = text ? "selected: " + text.slice(0, 60) : "hyprland tiling - Search";
+});
+</script></head>
+<body>
+<h1>Results for “hyprland tiling”</h1>
+<div class="r"><a href="#hyprland-wiki">Hyprland Wiki: Dwindle layout</a><div class="u">wiki.hyprland.org › Configuring › Dwindle</div>Dwindle is a BSPWM-like layout, where every window on a workspace is a member of a binary tree.</div>
+<div class="r"><a href="#master-layout">Master layout explained for beginners</a><div class="u">example.org › guides › master</div>The master layout keeps one large window on one side and stacks the others next to it.</div>
+<div class="r"><a href="#reddit">Tiling tips from the Hyprland community</a><div class="u">reddit.com › r › hyprland</div>People share their binds for moving windows between workspaces quickly.</div>
+<div class="r"><a href="#omarchy">Omarchy: tiling defaults</a><div class="u">omarchy.org › manual › tiling</div>Omarchy ships Hyprland with gaps, borders and a few binds that make tiling easy.</div>
+<h2>About tiling</h2>
+<article>
+<p>A tiling window manager arranges windows so that they never overlap. Each new window takes part of the space of the ones already open, and the screen is always fully used.</p>
+<p>Hyprland is a dynamic tiling compositor for Wayland. It animates windows smoothly, supports several layouts and lets every part of its behaviour be changed in a configuration file.</p>
+<p>Floating windows still have their place: dialogs, pickers and small tools often float above the tiled ones, and a single key turns any window into a floating one.</p>
+</article>
+</body></html>
